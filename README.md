@@ -59,16 +59,29 @@ IV - Seed (données de test)
 ```sql
 BEGIN;
 
-INSERT INTO clients (id, nom, adresse) VALUES
-  ('11111111-1111-1111-1111-111111111111', 'Client Alpha', 'Paris')
+-- === Clients ===
+INSERT INTO clients (id, nom, adresse)
+VALUES
+  ('11111111-1111-1111-1111-111111111111', 'Client Alpha', '1 Rue de la Paix, Paris'),
+  ('22222222-2222-2222-2222-222222222222', 'Client Beta', '42 Avenue des Champs, Lyon'),
+  ('33333333-3333-3333-3333-333333333333', 'Client Gamma', '10 Boulevard Central, Marseille')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO transports (id, nom, telephone) VALUES
-  ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Transports Rapides', '+33 1 23 45 67 89')
+-- === Transports  ===
+INSERT INTO transports (id, nom, telephone)
+VALUES
+  ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Transports Rapides', '+33 1 23 45 67 89'),
+  ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2', 'Camions & Co', '+33 4 98 76 54 32')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO produits (id, nom, reference, stock) VALUES
-  ('00000001-0000-0000-0000-000000000001', 'Produit A', 'REF-A-001', 100)
+-- === Produits ===
+INSERT INTO produits (id, nom, reference, stock)
+VALUES
+  ('00000001-0000-0000-0000-000000000001', 'Produit A', 'REF-A-001', 100),
+  ('00000002-0000-0000-0000-000000000002', 'Produit B', 'REF-B-002', 50),
+  ('00000003-0000-0000-0000-000000000003', 'Produit C', 'REF-C-003', 200),
+  ('00000004-0000-0000-0000-000000000004', 'Produit D', 'REF-D-004', 0),
+  ('00000005-0000-0000-0000-000000000005', 'Produit E', 'REF-E-005', 30)
 ON CONFLICT (id) DO NOTHING;
 
 COMMIT;
